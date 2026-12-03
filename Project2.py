@@ -287,10 +287,13 @@ def f45():
     Ns = np.array(Ns)
     #Plottar lambda 1 err, lambda 2 err, samt lambda 3 err som funktion av N.
     plt.figure()
-    plt.loglog(Ns, err[:, 0])
-    plt.loglog(Ns, err[:, 1])
-    plt.loglog(Ns, err[:, 2])
-    plt.legend(["∆λ1","∆λ2","∆λ3"])
+    plt.loglog(1/Ns, err[:, 0])
+    plt.loglog(1/Ns, err[:, 1])
+    plt.loglog(1/Ns, err[:, 2])
+    plt.loglog(1/Ns, (1/Ns)**2)
+    plt.xlabel("h size")
+    plt.ylabel("error size")
+    plt.legend(["∆λ1","∆λ2","∆λ3", "O(h**2)"])
     plt.show()
     
     # Plottar ut de tre första egenvektorerna (lägger till 0:or för egenvektorerna i början, samt 0:a i grid.)
@@ -317,7 +320,7 @@ def StatSchrödinger(V, N=1000):
     ind = np.argsort(np.abs(lams))
     lams = lams[ind].real
     #Tar absolutbeloppet av varje element för varje psi samt sorterar
-    psis = np.abs(psis[:, ind])
+    psis = np.real(psis[:, ind])
     #Kvaderar varje element för varje psi därefter normerar varje psi_sq för sig (kolonnvektorer)
     psis_sq = np.square(psis)     
     for i in range(n):
@@ -329,7 +332,7 @@ def StatSchrödinger(V, N=1000):
     C=0.05
     D=1
     #inför Ek, grundenergin
-    Ek = 3
+    Ek = 1
     
     print(lams)
     
@@ -338,8 +341,8 @@ def StatSchrödinger(V, N=1000):
         plt.plot(grid, np.concatenate(([0], C*psis[:, i])) + Ek*np.ones(N+1))
         plt.plot(grid, np.concatenate(([0], D*psis_sq[:, i])) + Ek*np.ones(N+1), '--')
         legends += [f"ψ_{i+1}", f"|ψ_{i+1}|^2"]
-    plt.plot(grid, Ek*np.ones(N+1))
-    plt.legend(legends)
+    plt.plot(grid, Ek*np.ones(N+1), 'k')
+    plt.legend(legends, loc='upper right')
     plt.show()
 
 #5.2
@@ -351,10 +354,10 @@ def f52():
 #5.3
 def f53():
     def V(x):
-        if 0.5 < x and x < 0.7:
+        if (0.6 < x and x < 0.7) or (0.3 < x and x < 0.4):
             return 1000
         else:
             return 0
     StatSchrödinger(V)
 
-f53()
+f52()
