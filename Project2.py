@@ -167,7 +167,7 @@ def f31():
     RHS_M = q_values - BCcorr
     M=spalg.spsolve(A, RHS_M)
     #Beräknar yttröghetsmomentet I(x) enl. instruktioner:
-    I = 1e-3 * (3 - 2*np.cos(12*np.pi*grid/L))
+    I = 1e-3 * (3 - 2*np.cos(np.pi*grid/L)**12)
     #Beräknar nedböjningen u(x) mha diff.ekvationen
     #u''(x)=M(x)/(E*I(x))
     f_u = M / (E*I)
@@ -176,6 +176,11 @@ def f31():
     #Lägger till randpunkterna för plottning
     xx = np.linspace(0, L, N+2)
     u_plot = np.concatenate(([0], u, [0]))
+    #Beräknar nedböjningen i balkens mittpunkt
+    mid_idx = np.argmin(np.abs(grid - L/2))
+    print("dx= ", dx)
+    print("Nedböjning i mitten [m]: ", f"{u[mid_idx]:.8f}")
+    print("Nedböjning i mitten [mm]: ",f"{u[mid_idx]*1000:.8f}")
     #Ritar i millimeter
     plt.plot(xx, u_plot*1000, label = "Nedböjning")
     plt.xlabel("Position x [m]")
@@ -184,12 +189,6 @@ def f31():
     plt.grid()
     plt.legend()
     plt.show()
-    
-    #Beräknar nedböjningen i balkens mittpunkt
-    mid_idx = np.argmin(np.abs(grid - L/2))
-    print("dx= ", dx)
-    print("Nedböjning i mitten [m]: ", f"{u[mid_idx]:.8f}")
-    print("Nedböjning i mitten [mm]: ",f"{u[mid_idx]*1000:.8f}")
 
 #4 Sturm-Liouville
 
@@ -319,7 +318,7 @@ def StatSchrödinger(V, N=1000):
     #sortering av egenvärden/vektorer i storleksordning
     ind = np.argsort(np.abs(lams))
     lams = lams[ind].real
-    #Tar absolutbeloppet av varje element för varje psi samt sorterar
+    #Tar realdelen av varje element för varje psi samt sorterar
     psis = np.real(psis[:, ind])
     #Kvaderar varje element för varje psi därefter normerar varje psi_sq för sig (kolonnvektorer)
     psis_sq = np.square(psis)     
@@ -359,5 +358,3 @@ def f53():
         else:
             return 0
     StatSchrödinger(V)
-
-f52()
